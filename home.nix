@@ -1,20 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
   scripts = {
-    toggleAudio = pkgs.writeShellScriptBin "toggle-audio" ''
-      SEARCH_QUERY="$1"
-
-      TARGET_ID=$(wpctl status | awk '/Audio/,/Video/' | grep -i "$SEARCH_QUERY" | grep -oE '[0-9]+' | head -n 1)
-
-      if [ -z "$TARGET_ID" ]; then
-      echo "Error: No sink matching '$SEARCH_QUERY' was found."
-      exit 1
-      fi
-
-      wpctl set-default "$TARGET_ID"
-      echo "Default sink successfully set to ID $TARGET_ID (matching '$SEARCH_QUERY')."
-    '';
   };
 
 in {
@@ -37,12 +24,12 @@ in {
   nixpkgs.config.allowUnfree = true;
 
   imports = [
-    # Include the results of the hardware scan
     ./dunst.nix
     ./hyprland.nix
     ./hypridle.nix
     ./hyprlock.nix
     ./hyprtoolkit.nix
+    ./nvim.nix
     ./rofi.nix
     ./swayosd.nix
     ./wezterm.nix
@@ -64,9 +51,9 @@ in {
     #discord
     ayugram-desktop
     brightnessctl
+    cameractrls-gtk4
     dunst
     fastfetch
-    figma-linux
     grc
     grim
     hyprpolkitagent
@@ -76,19 +63,23 @@ in {
     libreoffice
     pavucontrol
     pinta
+    prismlauncher
     slurp
     swappy
     vscode-fhs
     wezterm
     wl-clipboard
     zulip
-
-    scripts.toggleAudio
   ];
 
   # Let Home Manager install and manage itself.
   programs = {
     home-manager.enable = true;
+
+    # caelestia = {
+      # enable = true;
+      # cli.enable = true; # Also adds caelestia-cli to path
+    # };
 
     fish = {
       enable = true;
@@ -124,35 +115,24 @@ in {
       enable = true;
     };
 
+    librewolf = {
+      enable = true;
+    };
+
     rofi = {
       enable = true;
       package = pkgs.rofi.override { plugins = [ pkgs.rofi-emoji ]; };
     };
 
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-      viAlias = true;
-      vimAlias = true;
-    };
-
     yazi = {
       enable = true;
+      shellWrapperName = "y";
       settings = {
         preview = {
           max_width = 3840;
           max_height = 2160;
           # ueberzug_scale = 1;
         };
-      };
-    };
-  };
-
-  services.hypridle = {
-    enable = true;
-    settings = {
-      general = {
-        ignore_dbus_inhibit = false;
       };
     };
   };

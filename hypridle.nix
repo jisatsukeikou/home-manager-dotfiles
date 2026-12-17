@@ -14,13 +14,13 @@
       listener = [
         # 60 minutes (3600s): turn display off
         {
-          timeout = 3600;
+          timeout = 7200;
           on-timeout = "hyprctl dispatch dpms off";
           on-resume  = "hyprctl dispatch dpms on";
         }
         {
-          timeout = 1800;
-          on-timeout = "loginctl lock session";
+          timeout = 3600;
+          on-timeout = "loginctl lock-session";
         }
       ];
     };

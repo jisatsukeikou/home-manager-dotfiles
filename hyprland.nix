@@ -27,6 +27,8 @@
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = true;
+    package = null;
+    portalPackage = null;
 
     xwayland = {
       enable = true;
@@ -79,6 +81,13 @@
             class = "^(chromium-browser|zulip)$";
           };
           workspace = 4;
+        }
+        {
+          name = "idle-inhibit-fullscreen";
+          match = {
+            class = ".*";
+          };
+          idle_inhibit = "fullscreen";
         }
       ];
 
@@ -142,7 +151,6 @@
         "$mod, F, fullscreen, 0"
         "$mod SHIFT, F, fullscreen, 1"
         "$mod, P, pseudo,"
-        "$mod, space, layoutmsg, togglesplit"
 
         # Move focus
         "$mod, left, movefocus, l"
@@ -150,7 +158,10 @@
         "$mod, up, movefocus, u"
         "$mod, down, movefocus, d"
 
+        # Layout toggling
         "$mod, Tab, swapnext,"
+        "$mod, X, layoutmsg, togglesplit"
+        "$mod SHIFT, X, layoutmsg, swapsplit"
 
         # Grouped controls
         "$mod, G, togglegroup,"
