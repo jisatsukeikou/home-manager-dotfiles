@@ -26,10 +26,11 @@ in {
   imports = [
     inputs.caelestia-shell.homeManagerModules.default
     ./dunst.nix
-    ./hyprland.nix
-    ./hypridle.nix
-    ./hyprlock.nix
-    ./hyprtoolkit.nix
+    ./hypr/land.nix
+    ./hypr/idle.nix
+    ./hypr/lock.nix
+    ./hypr/paper.nix
+    ./hypr/toolkit.nix
     ./nvim.nix
     ./rofi.nix
     ./swayosd.nix
