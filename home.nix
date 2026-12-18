@@ -136,4 +136,8 @@ in {
       };
     };
   };
+
+  services = {
+    easyeffects.enable = true;
+  };
 }
