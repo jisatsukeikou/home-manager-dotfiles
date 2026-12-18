@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ lib, ... }:
 {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -109,42 +109,6 @@
         { leaf = "fade"; enabled = true; speed = 7; bezier = "default"; }
         { leaf = "workspaces"; enabled = true; speed = 6; bezier = "default"; style = "slidevert"; }
         { leaf = "specialWorkspace"; enabled = true; speed = 6; bezier = "default"; style = "fade"; }
-      ];
-
-      env = lib.mapAttrsToList (name: value: { _args = [ name value ]; }) {
-        NVD_BACKEND = "direct";
-        NIXOS_OZONE_WL = "1";
-        GDK_SCALE = "2";
-        XCURSOR_SIZE = "32";
-        _JAVA_AWT_WM_NONREPARENTING = "1";
-        QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
-        QT_QPA_PLATFORM = "wayland";
-        QT_QPA_PLATFORMTHEME = "kde";
-        SDL_VIDEODRIVER = "wayland";
-        GDK_BACKEND = "wayland";
-        LIBVA_DRIVER_NAME = "nvidia";
-        XDG_SESSION_TYPE = "wayland";
-        XDG_SESSION_DESKTOP = "Hyprland";
-        XDG_CURRENT_DESKTOP = "Hyprland";
-        XDG_MENU_PREFIX = "plasma-";
-        GBM_BACKEND = "nvidia-drm";
-        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-        ANDROID_JAVA_HOME = pkgs.jdk.home;
-        ANDROID_HOME = "${config.home.homeDirectory}/.androidsdk";
-        GTK_APPLICATION_PREFER_DARK_THEME = "1";
-      };
-
-      on._args = [
-        "hyprland.start"
-        (lib.generators.mkLuaInline ''
-          function()
-            hl.exec_cmd("command -v cliphist >/dev/null && ${pkgs.wl-clipboard}/bin/wl-paste --type text --watch cliphist store")
-            hl.exec_cmd("command -v cliphist >/dev/null && ${pkgs.wl-clipboard}/bin/wl-paste --type image --watch cliphist store")
-            hl.exec_cmd("command -v gnome-keyring-daemon >/dev/null && gnome-keyring-daemon --start --components=secrets,ssh,gpg,pkcs11")
-            hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_MENU_PREFIX")
-            hl.exec_cmd("systemctl --user start hyprpolkitagent")
-          end
-        '')
       ];
 
       bind = with lib.generators; [

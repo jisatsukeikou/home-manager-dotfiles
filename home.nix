@@ -1,10 +1,5 @@
-{ pkgs, inputs, ... }:
-
-let
-  scripts = {
-  };
-
-in {
+{ config, pkgs, inputs, ... }:
+{
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home.username = "ophanimous";
@@ -34,6 +29,7 @@ in {
     ./nvim.nix
     ./rofi.nix
     ./swayosd.nix
+    ./uwsm.nix
     ./wezterm.nix
     ./waybar.nix
     # catppuccin.homeManagerModules.catppuccin
@@ -41,11 +37,10 @@ in {
 
   targets.genericLinux.enable = true;
 
-  # NixOS Hyprland/UWSM sets XDG_MENU_PREFIX=hyprland- in systemd; KDE needs plasma-
-  # for plasma-applications.menu (see hyprland.nix dbus-update-activation-environment).
   home.sessionVariables = {
-    NH_HOME_FLAKE = "/home/ophanimous/.config/home-manager";
-    XDG_MENU_PREFIX = "plasma-";
+    ANDROID_HOME = "${config.home.homeDirectory}/Android/Sdk";
+    ANDROID_JAVA_HOME = pkgs.jdk.home;
+    NH_HOME_FLAKE = "${config.xdg.configHome}/home-manager";
     QT_QPA_PLATFORMTHEME = "kde";
   };
 
@@ -59,7 +54,6 @@ in {
     fastfetch
     grc
     grim
-    hyprpolkitagent
     jdk
     keepass
     kitty
@@ -143,6 +137,12 @@ in {
   };
 
   services = {
+    cliphist.enable = true;
     easyeffects.enable = true;
+    gnome-keyring = {
+      enable = true;
+      components = [ "secrets" "pkcs11" ];
+    };
+    hyprpolkitagent.enable = true;
   };
 }
