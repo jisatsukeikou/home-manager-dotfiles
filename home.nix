@@ -24,6 +24,7 @@ in {
   nixpkgs.config.allowUnfree = true;
 
   imports = [
+    inputs.caelestia-shell.homeManagerModules.default
     ./dunst.nix
     ./hyprland.nix
     ./hypridle.nix
@@ -77,10 +78,12 @@ in {
   programs = {
     home-manager.enable = true;
 
-    # caelestia = {
-      # enable = true;
-      # cli.enable = true; # Also adds caelestia-cli to path
-    # };
+    caelestia = {
+      enable = true;
+      cli.enable = true;
+      # Start manually while Waybar, Dunst and SwayOSD are in use.
+      systemd.enable = false;
+    };
 
     fish = {
       enable = true;
