@@ -3,7 +3,7 @@
 {
   programs.rofi = {
     enable = true;
-    extraConfig = {
+    settings = {
       modi = "drun,run";
       show-icons = true;
       terminal = "wezterm";

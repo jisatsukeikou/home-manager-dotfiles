@@ -42,6 +42,7 @@ in {
   # NixOS Hyprland/UWSM sets XDG_MENU_PREFIX=hyprland- in systemd; KDE needs plasma-
   # for plasma-applications.menu (see hyprland.nix dbus-update-activation-environment).
   home.sessionVariables = {
+    NH_HOME_FLAKE = "/home/ophanimous/.config/home-manager";
     XDG_MENU_PREFIX = "plasma-";
     QT_QPA_PLATFORMTHEME = "kde";
   };

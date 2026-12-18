@@ -26,6 +26,7 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "hyprlang";
     systemd.enable = true;
     package = null;
     portalPackage = null;
